@@ -1,5 +1,6 @@
 /* ============================================
    Homaira Huda Shomee — site stylesheet
+   Hand-written replacement for nicepage.css
    ============================================ */
 
 :root {
@@ -113,8 +114,8 @@ h1, h2, h3, h4, h5, h6 {
   gap: 8px;
   padding: 10px 26px;
   border-radius: 999px;
-  background-color: var(--color-primary) !important;
-  color: #fff !important;
+  background: var(--color-primary);
+  color: #fff;
   font-weight: 700;
   font-size: 0.9rem;
   border: none;
@@ -241,7 +242,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 8px;
 }
 
-.updates-icon { width: 80px; height: 80px; margin: 0; }
+.updates-icon { width: 52px; height: 52px; margin: 0; }
 
 .updates-carousel {
   position: relative;
@@ -283,6 +284,12 @@ h1, h2, h3, h4, h5, h6 {
   overflow-y: auto;
 }
 
+.updates-list.static {
+  max-width: 780px;
+  max-height: none;
+  overflow: visible;
+}
+
 .updates-list li {
   display: flex;
   gap: 12px;
@@ -294,6 +301,11 @@ h1, h2, h3, h4, h5, h6 {
 .updates-list li:last-child { border-bottom: none; }
 
 .updates-list .dot { color: var(--color-primary); flex-shrink: 0; }
+
+.updates-more {
+  text-align: center;
+  margin-top: 24px;
+}
 
 /* ---------- Experience timeline ---------- */
 
@@ -412,6 +424,40 @@ h1, h2, h3, h4, h5, h6 {
   .footer-grid .right, .footer-grid .center { text-align: center; }
   .social-icons { justify-content: center; }
 }
+
+/* ---------- Back to top button ---------- */
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  z-index: 200;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover { background: var(--color-primary-dark); }
+
+.back-to-top svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* ---------- Mobile nav + responsive ---------- */
 
