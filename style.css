@@ -185,6 +185,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-bio a { color: var(--color-primary); font-weight: 600; }
+.hero-bio a.btn { color: #fff; }
 
 .education-card {
   background: var(--color-bg-soft);
